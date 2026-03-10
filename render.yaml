@@ -1,0 +1,12 @@
+services:
+  - type: worker          # background process, bukan web server → tidak sleep!
+    name: saham-gocap-bot
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: BOT_TOKEN
+        sync: false       # isi manual di dashboard Render
+      - key: PYTHON_VERSION
+        value: "3.11.0"
